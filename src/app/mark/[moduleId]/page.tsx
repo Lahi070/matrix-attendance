@@ -67,6 +67,8 @@ export default async function MarkAttendancePage({ params }: { params: { moduleI
           members={members || []}
           reasons={reasons || []}
           existingData={existingAttendance || []}
+          backHref="/sewing"
+          redirectAfterSubmit="/status"
         />
       </div>
     </div>

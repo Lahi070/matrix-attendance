@@ -16,9 +16,23 @@ interface Props {
   members: Member[];
   reasons: Reason[];
   existingData?: { member_id: string; status: string; category: string | null; reason_id: string | null }[];
+  tableName?: 'attendance' | 'dept_attendance';
+  unitColumn?: 'module_id' | 'unit_id';
+  backHref?: string;
+  redirectAfterSubmit?: string;
 }
 
-export default function AttendanceForm({ moduleId, moduleName, members, reasons, existingData = [] }: Props) {
+export default function AttendanceForm({
+  moduleId,
+  moduleName,
+  members,
+  reasons,
+  existingData = [],
+  tableName = 'attendance',
+  unitColumn = 'module_id',
+  backHref = '/',
+  redirectAfterSubmit = '/status',
+}: Props) {
   const router = useRouter();
   const [attendance, setAttendance] = useState<Record<string, { status: string; category?: string; reason_id?: string }>>(() => {
     const initialState: Record<string, { status: string; category?: string; reason_id?: string }> = {};
@@ -136,7 +150,7 @@ export default function AttendanceForm({ moduleId, moduleName, members, reasons,
     setIsSubmitting(true);
 
     const recordsToInsert = members.map((member) => ({
-      module_id: moduleId,
+      [unitColumn]: moduleId,
       member_id: member.id,
       status: attendance[member.id].status,
       category: attendance[member.id].category || null,
@@ -145,19 +159,19 @@ export default function AttendanceForm({ moduleId, moduleName, members, reasons,
     }));
 
     await supabase
-      .from('attendance')
+      .from(tableName)
       .delete()
-      .eq('module_id', moduleId)
+      .eq(unitColumn, moduleId)
       .eq('date', new Date().toISOString().split('T')[0]);
 
-    const { error: insertError } = await supabase.from('attendance').insert(recordsToInsert);
+    const { error: insertError } = await supabase.from(tableName).insert(recordsToInsert);
 
     setIsSubmitting(false);
 
     if (insertError) {
       setError('Error saving attendance: ' + insertError.message);
     } else {
-      router.push('/status');
+      router.push(redirectAfterSubmit);
     }
   };
 
@@ -178,6 +192,7 @@ export default function AttendanceForm({ moduleId, moduleName, members, reasons,
           </div>
           <HomeButton 
             label="Back" 
+            href={backHref}
             className="relative z-10 bg-slate-800/80 hover:bg-slate-700 text-slate-200 border border-slate-600 px-4 py-2 rounded-lg transition-colors text-sm font-semibold flex items-center gap-2" 
           />
         </div>
