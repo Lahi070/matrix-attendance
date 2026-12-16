@@ -67,7 +67,7 @@ export default function DeptAdminLayout({ children }: { children: React.ReactNod
               </div>
             </div>
 
-            <h1 className="text-2xl font-bold text-white text-center mb-1">Plant Dept Admin</h1>
+            <h1 className="text-2xl font-bold text-white text-center mb-1">Other Admin</h1>
             <p className="text-slate-400 text-xs text-center mb-6">
               Knitting • RMW • FG • Quality (Separate from Sewing Admin)
             </p>
@@ -98,7 +98,7 @@ export default function DeptAdminLayout({ children }: { children: React.ReactNod
                 onClick={handleLogin}
                 className="w-full bg-gradient-to-r from-indigo-500 to-purple-600 hover:from-indigo-400 hover:to-purple-500 text-white font-bold py-3 rounded-xl transition-all shadow-lg"
               >
-                Enter Plant Dept Admin
+                Enter Other Admin
               </button>
 
               <Link
@@ -123,7 +123,7 @@ export default function DeptAdminLayout({ children }: { children: React.ReactNod
               <LayoutGrid className="w-5 h-5 text-white" />
             </div>
             <div>
-              <h2 className="font-black text-white text-sm tracking-wide">PLANT DEPT ADMIN</h2>
+              <h2 className="font-black text-white text-sm tracking-wide">OTHER ADMIN</h2>
               <p className="text-[10px] text-indigo-400 uppercase tracking-widest">
                 Knit • RMW • FG • QA
               </p>

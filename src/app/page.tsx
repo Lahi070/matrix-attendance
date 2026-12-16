@@ -170,7 +170,7 @@ export default async function DepartmentSelectPage() {
               className="flex items-center justify-center gap-2 bg-[#1f2937]/80 border border-slate-700 hover:border-indigo-500/50 text-slate-300 px-5 py-3 rounded-xl text-sm font-bold transition-all hover:bg-[#1f2937]"
             >
               <Settings className="w-4 h-4 text-indigo-400" />
-              Plant Dept Admin
+              Other Admin
             </Link>
           </div>
         </div>

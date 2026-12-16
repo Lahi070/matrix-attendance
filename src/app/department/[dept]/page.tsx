@@ -189,7 +189,7 @@ export default async function DepartmentHomePage({ params }: { params: Promise<{
             className="flex items-center justify-center gap-2 bg-[#1f2937]/80 border border-slate-700 hover:border-indigo-500/50 text-slate-300 px-5 py-3 rounded-xl text-sm font-bold transition-all hover:bg-[#1f2937]"
           >
             <Settings className="w-4 h-4 text-indigo-400" />
-            Plant Dept Admin
+            Other Admin
           </Link>
         </div>
 
@@ -197,7 +197,7 @@ export default async function DepartmentHomePage({ params }: { params: Promise<{
           <div className="p-10 text-center bg-[#111827]/60 border border-dashed border-slate-700 rounded-2xl">
             <p className="text-slate-300 font-semibold text-lg mb-2">No units or cadre loaded yet</p>
             <p className="text-slate-400 text-sm mb-5">
-              Please run the department schema SQL and upload the Excel cadre from Plant Dept Admin.
+              Please run the department schema SQL and upload the Excel cadre from Other Admin.
             </p>
             <Link
               href="/dept-admin/upload"
